@@ -10,6 +10,8 @@ export const metadata: Metadata = {
     "Aikido klub v Mariánských Lázních. Tréninky aikida pro děti, dospívající i dospělé. Úterý a pátek v BUDO CLUBu na Tyršově ulici.",
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: localizedPath(defaultLocale, ""), languages: languageAlternates("") },
+  // Ověření vlastnictví pro Google Search Console (vlastnost https://www.aikidoml.cz/).
+  verification: { google: "RABR8_E1wL_51D5rEZ2S9yi1FeVBpThrNby1vriJfNE" },
 };
 
 /** Layout jen pro kořenovou adresu `/`, která hned přesměruje na výchozí jazyk. */
