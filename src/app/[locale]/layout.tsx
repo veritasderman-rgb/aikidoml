@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: dict.common.meta.siteDescription,
     metadataBase: new URL(SITE_URL),
     robots: { index: true, follow: true },
+    verification: { google: "RABR8_E1wL_51D5rEZ2S9yi1FeVBpThrNby1vriJfNE" },
   };
 }
 
