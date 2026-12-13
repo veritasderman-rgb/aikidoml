@@ -6,5 +6,27 @@
       "claude/**": false,
       "dependabot/**": false
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/o-aikido/kdy-mohu-a-nemohu-cvicit-aikido",
+      "destination": "/cs/co-je-to-aikido/kdy-mohu-cvicit",
+      "permanent": true
+    },
+    {
+      "source": "/o-aikido",
+      "destination": "/cs/co-je-to-aikido",
+      "permanent": true
+    },
+    {
+      "source": "/o-aikido/:path*",
+      "destination": "/cs/co-je-to-aikido",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "destination": "/cs",
+      "permanent": true
+    }
+  ]
 }
