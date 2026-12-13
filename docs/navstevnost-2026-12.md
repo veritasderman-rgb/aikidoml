@@ -91,9 +91,10 @@ takže data z ní nejsou. Google Analytics web nemá.
 2. **Propad návštěvnosti nejspíš souvisí s koncem staré adresy.** Červenec 1 879, říjen 47. Google na adresu,
    která vrací 404, posílá lidi jen do doby, než ji vyřadí z indexu, a bez přesměrování nepozná, že článek
    má novou adresu.
-3. **Většina návštěvníků článku byla z USA a pracovala na počítači** (USA 1 444, Česko 562; počítač 2 372, mobil
-   506). U českého oddílu je to nezvyklé. Může jít o automatický provoz nebo o to, že článek Google ukazoval
-   na anglické dotazy. Bez ověřené Search Console se to nedá rozhodnout.
+3. **Celý web má víc návštěvníků z USA než z Česka a převažuje počítač** (USA 1 444, Česko 562; počítač 2 372,
+   mobil 506). Jde o čísla za celý web, ne jen za článek, takže z nich nejde určit, odkud byli čtenáři článku.
+   U českého oddílu je to přesto nezvyklé: může jít o automatický provoz, o spamové adresy /auction/… nebo
+   o anglické dotazy v Googlu. Rozhodne až Vercel s filtrem na adresu článku nebo ověřená Search Console.
 4. **Adresy /auction/….shtm na novém webu nejsou a s oddílem nesouvisejí.** Vypadají jako adresy podvržených
    spamových stránek. Buď je někdo zkouší (skenování), nebo je Google kdysi zaindexoval na starém webu.
 5. **Náborové stránky mají málo návštěv.** /cs/detaily-treninku/nabor 25 a /kde 44 návštěvníků za půl roku,
@@ -107,7 +108,7 @@ takže data z ní nejsou. Google Analytics web nemá.
 
 ### Hned (nejvíc přinese)
 
-1. **Přesměrovat staré adresy 301 na nové.** Do `vercel.json` přidat `redirects` aspoň pro článek, který nesl
+1. **Hotovo 13. 12. 2026 (PR #34): přesměrovat staré adresy 301 na nové.** Do `vercel.json` přidat `redirects` aspoň pro článek, který nesl
    návštěvnost:
 
    ```json
