@@ -87,7 +87,7 @@ takže data z ní nejsou. Google Analytics web nemá.
 1. **Skoro celou návštěvnost webu nesla jedna stará adresa.** Článek
    `/o-aikido/kdy-mohu-a-nemohu-cvicit-aikido` má 1 784 návštěvníků, většinu z Googlu. Je to adresa ze starého webu:
    nový web má článek na `/cs/co-je-to-aikido/kdy-mohu-cvicit` a stará adresa dnes vrací 404. Přesměrování
-   v `vercel.json` ani v `next.config.ts` není.
+   v `vercel.json` ani v `next.config.ts` nebylo (opraveno 13. 12. 2026, PR #34).
 2. **Propad návštěvnosti nejspíš souvisí s koncem staré adresy.** Červenec 1 879, říjen 47. Google na adresu,
    která vrací 404, posílá lidi jen do doby, než ji vyřadí z indexu, a bez přesměrování nepozná, že článek
    má novou adresu.
