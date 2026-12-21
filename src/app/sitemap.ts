@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
+import { aikidoCupEndsAt, isUpcoming, seminarEndsAt } from "@/config/campaign";
 import { SITE_URL, languageAlternates, localizedPath } from "@/lib/seo";
 
 // Statický export – sitemap se vygeneruje jednou při sestavení do out/sitemap.xml.
@@ -19,8 +20,26 @@ function pagePaths(dir: string, prefix = ""): string[] {
   });
 }
 
+/**
+ * Stránky jednorázových akcí a konec jejich termínu z `config/campaign.ts`.
+ * Po termínu (k okamžiku sestavení) se stránka ze sitemapy vyřadí; samotná
+ * stránka zůstává dostupná. Kampaň „Září – měsíc náborů“ tu schválně není,
+ * její odkaz vede na trvalou stránku.
+ */
+const eventPages: Record<string, string> = {
+  "/seminar-wasserbauer": seminarEndsAt,
+  "/aikido-cup-open": aikidoCupEndsAt,
+};
+
+function expiredEventPaths(): Set<string> {
+  return new Set(Object.entries(eventPages).filter(([, endsAt]) => !isUpcoming(endsAt)).map(([p]) => p));
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const paths = pagePaths(path.join(process.cwd(), "src/app/[locale]")).sort();
+  const expired = expiredEventPaths();
+  const paths = pagePaths(path.join(process.cwd(), "src/app/[locale]"))
+    .filter((p) => !expired.has(p))
+    .sort();
   return paths.flatMap((p) =>
     locales.map((locale) => ({
       url: `${SITE_URL}${localizedPath(locale, p)}`,
