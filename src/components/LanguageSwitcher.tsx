@@ -4,6 +4,13 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { locales, type Locale } from "@/i18n/config";
 
+const languageNames: Record<Locale, string> = {
+  cs: "Čeština",
+  en: "English",
+  de: "Deutsch",
+  uk: "Українська",
+};
+
 export default function LanguageSwitcher({ current }: { current: Locale }) {
   const pathname = usePathname();
 
@@ -25,13 +32,17 @@ export default function LanguageSwitcher({ current }: { current: Locale }) {
         <Link
           key={locale}
           href={switchLocale(locale)}
+          hrefLang={locale}
+          lang={locale}
+          aria-current={locale === current ? "true" : undefined}
           className={`px-2 py-1 text-xs uppercase tracking-wider rounded transition-colors ${
             locale === current
               ? "bg-vermillion text-washi font-bold"
               : "text-tatami/60 hover:text-vermillion"
           }`}
         >
-          {locale}
+          <span aria-hidden="true">{locale}</span>
+          <span className="sr-only">{languageNames[locale]}</span>
         </Link>
       ))}
     </div>
