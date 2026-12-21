@@ -6,6 +6,7 @@ import { track } from "@vercel/analytics";
 import { pickCampaign, popupSettings, popupStorageKey, type Campaign } from "@/config/campaign";
 import type { Locale } from "@/i18n/config";
 import { asset } from "@/lib/assets";
+import { daysLeft, pluralIndex } from "@/lib/countdown";
 import { GA_ID, isConsentOpen, isConsentOpenOnServer, subscribeConsent } from "@/lib/consent";
 
 type CampaignDict = {
@@ -29,27 +30,6 @@ type PopupDict = {
   dismiss: string;
   campaigns: Record<string, CampaignDict>;
 };
-
-/** Index do countdownDays: 0 = many (5+), 1 = one, 2 = few (2–4). */
-function pluralIndex(locale: Locale, n: number) {
-  if (locale === "uk") {
-    const m10 = n % 10;
-    const m100 = n % 100;
-    if (m10 === 1 && m100 !== 11) return 1;
-    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 2;
-    return 0;
-  }
-  if (n === 1) return 1;
-  if (n >= 2 && n <= 4) return 2;
-  return 0;
-}
-
-/** Kolik kalendářních dnů zbývá do `endsAt` – porovnáváme dny, ne hodiny, ať odpočet sedí na to, co lidem říká kalendář. */
-function daysLeft(campaign: Campaign) {
-  const midnight = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const diff = midnight(new Date(campaign.endsAt)) - midnight(new Date());
-  return Math.max(0, Math.round(diff / 86_400_000));
-}
 
 function ClockIcon() {
   return (
@@ -144,7 +124,7 @@ export default function CampaignPopup({ locale, dict }: { locale: Locale; dict: 
       cleanup();
       openerRef.current = document.activeElement;
       setCampaign(picked);
-      setDays(daysLeft(picked));
+      setDays(daysLeft(picked.endsAt));
       setOpen(true);
       track("popup_view", { campaign: picked.id });
     };
