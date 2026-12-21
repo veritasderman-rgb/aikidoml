@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useSyncExternalStore } from "react";
-import { defaultLocale, locales, type Locale } from "@/i18n/config";
+import { defaultLocale, type Locale } from "@/i18n/config";
 import { BASE_PATH } from "@/lib/assets";
+import { localeFromPath } from "@/lib/localePath";
 
 const texts: Record<Locale, { title: string; text: string; home: string; contact: string }> = {
   cs: {
@@ -31,17 +32,15 @@ const texts: Record<Locale, { title: string; text: string; home: string; contact
   },
 };
 
-/** Jazyk podle prefixu adresy (/en/…, /de/…, /uk/…); cokoli jiného je čeština. */
-function localeFromUrl(): Locale {
-  const first = window.location.pathname.slice(BASE_PATH.length).split("/")[1];
-  return locales.find((l) => l === first) ?? defaultLocale;
-}
-
 const noSubscription = () => () => {};
 
 export default function NotFoundContent() {
   // Adresa se během života stránky nemění, jde jen o rozdíl server (čeština) × prohlížeč.
-  const locale = useSyncExternalStore(noSubscription, localeFromUrl, () => defaultLocale);
+  const locale = useSyncExternalStore(
+    noSubscription,
+    () => localeFromPath(window.location.pathname, BASE_PATH),
+    () => defaultLocale,
+  );
 
   useEffect(() => {
     document.documentElement.lang = locale;
