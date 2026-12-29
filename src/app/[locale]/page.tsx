@@ -157,7 +157,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                         src={asset(aikidoCupPoster)}
                         alt={t.tournament.posterAlt}
                         width={1280}
-                        height={1956}
+                        height={1811}
                         unoptimized
                         className="w-full h-auto"
                       />

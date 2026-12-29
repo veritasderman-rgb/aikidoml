@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMetadata(locale as Locale, "/aikido-cup-open", dict.common.meta.siteTitle, t.meta, {
     url: aikidoCupPoster,
     width: 1280,
-    height: 1956,
+    height: 1811,
     alt: dict.home.tournament.posterAlt,
   });
 }
@@ -46,7 +46,7 @@ export default async function AikidoCupOpen({ params }: { params: Promise<{ loca
                 src={asset(aikidoCupPoster)}
                 alt={tt.posterAlt}
                 width={1280}
-                height={1956}
+                height={1811}
                 unoptimized
                 priority
                 className="w-full h-auto"

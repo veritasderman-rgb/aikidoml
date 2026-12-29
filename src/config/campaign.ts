@@ -31,7 +31,7 @@ export const seminarEndsAt = "2026-11-07T17:00:00+01:00";
 /** Je akce v době sestavení ještě před koncem? */
 export const isUpcoming = (endsAt: string) => Date.now() <= new Date(endsAt).getTime();
 
-/** Originální plakát turnaje (1280 × 1956). */
+/** Originální plakát turnaje (1280 × 1811). */
 export const aikidoCupPoster = "/akce/aikido-cup-open-2026.jpg";
 
 /** Kuželna Teplá – odkaz na navigaci sdílí popup i pozvánka na úvodní stránce. */
